@@ -12,6 +12,7 @@ The project takes broad inspiration from the gameplay genre of Roblox's Steal An
 
 - [Reference research](docs/REFERENCE_RESEARCH.md) — dated public research, biome / creature baseline, event history, source quality, and outstanding verification.
 - [Game design and production plan](docs/GAME_DESIGN.md) — project vision, core loop, systems, Studio modeling workflow, milestones, and current status.
+- [Map layout](docs/MAP_LAYOUT.md) — first static greybox map layout and Studio inspection checklist.
 
 ## Requirements
 
@@ -42,4 +43,4 @@ See [Rojo documentation](https://rojo.space/docs/) for setup and troubleshooting
 
 ## Development status
 
-The repository is an initial Rojo scaffold. The game's map, original Slop Monster models, UI, and gameplay systems still need to be created and tested in Roblox Studio. See the documentation milestones before implementation.
+The first static map greybox builder is in `src/ServerScriptService/MapBuilder.server.lua`. It creates the Central Laboratory hub, 15 permanent biome platforms, a serpentine visual route, and a separate event island. No gameplay systems are included. Original Slop Monster models, detailed map art, UI, and gameplay systems remain unbuilt.
