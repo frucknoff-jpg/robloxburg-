@@ -1,0 +1,96 @@
+name: Build and publish Roblox game
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out game source
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Rojo
+        run: cargo install rojo --version 7.7.1 --locked
+
+      - name: Build Roblox place
+        run: rojo build default.project.json --output game.rbxlx
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: steal-a-slop-monster-place
+          path: game.rbxlx
+          if-no-files-found: error
+
+      - name: Publish to Roblox (when credentials are configured)
+        if: ${{ vars.ROBLOX_PLACE_ID != '' && secrets.ROBLOX_API_KEY != '' }}
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+          ROBLOX_PLACE_ID: ${{ vars.ROBLOX_PLACE_ID }}
+        run: |
+          python - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          from pathlib import Path
+          import uuid
+
+          place_id = os.environ["ROBLOX_PLACE_ID"]
+          api_key = os.environ["ROBLOX_API_KEY"]
+          boundary = "----ChatGPT" + uuid.uuid4().hex
+          request_json = json.dumps({"assetId": int(place_id), "assetType": "Place", "published": True})
+          body = bytearray()
+          def field(name, value, filename=None, content_type=None):
+              body.extend(f"--{boundary}\r\n".encode())
+              disposition = f'Content-Disposition: form-data; name="{name}"'
+              if filename:
+                  disposition += f'; filename="{filename}"'
+              body.extend((disposition + "\r\n").encode())
+              if content_type:
+                  body.extend((f"Content-Type: {content_type}\r\n").encode())
+              body.extend(b"\r\n")
+              body.extend(value if isinstance(value, bytes) else value.encode())
+              body.extend(b"\r\n")
+          field("request", request_json)
+          field("fileContent", Path("game.rbxlx").read_bytes(), "game.rbxlx", "application/xml")
+          body.extend(f"--{boundary}--\r\n".encode())
+          req = urllib.request.Request(
+              f"https://apis.roblox.com/assets/v1/assets/{place_id}",
+              data=bytes(body),
+              headers={"x-api-key": api_key, "Content-Type": f"multipart/form-data; boundary={boundary}"},
+              method="PATCH"
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  result = json.loads(response.read().decode())
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f"Roblox publish request failed ({error.code}): {error.read().decode()}")
+          operation = result.get("path", "")
+          if not operation.startswith("operations/"):
+              raise SystemExit(f"Unexpected Roblox response: {result}")
+          for _ in range(30):
+              time.sleep(5)
+              status_req = urllib.request.Request(
+                  "https://apis.roblox.com/assets/v1/" + operation,
+                  headers={"x-api-key": api_key}
+              )
+              with urllib.request.urlopen(status_req, timeout=30) as response:
+                  status = json.loads(response.read().decode())
+              if status.get("done"):
+                  if "error" in status:
+                      raise SystemExit("Roblox publish failed: " + json.dumps(status["error"]))
+                  published = status.get("response", {})
+                  if not published.get("isPublished"):
+                      raise SystemExit("Roblox operation finished but the version is not published: " + json.dumps(published))
+                  print("Roblox publish succeeded. Version:", published.get("revisionId"))
+                  break
+          else:
+              raise SystemExit("Roblox is still processing the publish after 150 seconds. Check the Roblox operation later.")
+          PY
