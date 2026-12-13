@@ -68,11 +68,22 @@ jobs:
               headers={"x-api-key": api_key, "Content-Type": f"multipart/form-data; boundary={boundary}"},
               method="PATCH"
           )
-          try:
-              with urllib.request.urlopen(req, timeout=60) as response:
-                  result = json.loads(response.read().decode())
-          except urllib.error.HTTPError as error:
-              raise SystemExit(f"Roblox publish request failed ({error.code}): {error.read().decode()}")
+          result = None
+          for attempt in range(1, 9):
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as response:
+                      result = json.loads(response.read().decode())
+                  break
+              except urllib.error.HTTPError as error:
+                  detail = error.read().decode()
+                  if "PlaceOngoingTeamCreateSession" in detail and attempt < 8:
+                      wait_seconds = 30
+                      print(f"Roblox place is still locked by a Team Create session. Retry {attempt}/8 in {wait_seconds}s...")
+                      time.sleep(wait_seconds)
+                      continue
+                  raise SystemExit(f"Roblox publish request failed ({error.code}): {detail}")
+          if result is None:
+              raise SystemExit("Roblox publish did not return a result after all retries.")
           operation = result.get("path", "")
           if not operation.startswith("operations/"):
               raise SystemExit(f"Unexpected Roblox response: {result}")
