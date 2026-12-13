@@ -37,7 +37,7 @@ jobs:
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
           ROBLOX_PLACE_ID: '114421153652936'
         run: |
-          if [ -z "$ROBLOX_API_KEY" ]; then echo "ROBLOX_API_KEY is not configured; build artifact created, publishing skipped."; exit 0; fi
+          if [ -z "$ROBLOX_API_KEY" ]; then echo "::error::ROBLOX_API_KEY is missing from GitHub Actions secrets."; exit 1; fi
           python - <<'PY'
           import json, os, time, urllib.request, urllib.error
           from pathlib import Path
