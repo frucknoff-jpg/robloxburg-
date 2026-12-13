@@ -177,16 +177,7 @@ for _, offset in ipairs({-38, 38}) do
 end
 labelPart(hub, "Central Laboratory", hubCenter + Vector3.new(0, 72, -45), Color3.fromRGB(43, 91, 120))
 
-local spawn = Instance.new("SpawnLocation")
-spawn.Name = "Visual Spawn Point"
-spawn.Size = Vector3.new(18, 2, 18)
-spawn.Position = hubCenter + Vector3.new(0, 3, -92)
-spawn.Anchored = true
-spawn.Neutral = true
-spawn.Duration = 0
-spawn.Color = Color3.fromRGB(90, 220, 190)
-spawn.Material = Enum.Material.Neon
-spawn.Parent = hub
+local spawnMarker = part("Visual Starting Marker", Vector3.new(18, 2, 18), hubCenter + Vector3.new(0, 3, -92), Color3.fromRGB(90, 220, 190), Enum.Material.Neon, hub)
 
 -- A simple road follows the biome order in a serpentine route.
 local roadColor = Color3.fromRGB(70, 78, 88)
