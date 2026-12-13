@@ -37,7 +37,7 @@ local function modelFolder(name)
 end
 
 local function labelPart(parent, text, position, color)
-	local sign = part(text .. " Sign", Vector3.new(54, 2, 10), position, color, Enum.Material.SmoothPlastic, parent)
+	local sign = part(text .. " Sign", Vector3.new(54, 10, 2), position, color, Enum.Material.SmoothPlastic, parent)
 	sign.CanCollide = false
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "ZoneName"
