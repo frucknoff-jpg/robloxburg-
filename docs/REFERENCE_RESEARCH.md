@@ -155,7 +155,7 @@ Our adaptation will use original content and a data-driven design:
 
 | Reference concept | Steal a Slop Monster implementation direction |
 |---|---|
-| Egg | Capsule or test tube |
+| Egg | Test tube |
 | Pet hatch | Slop Monster specimen reveal |
 | Biome | Original themed zone |
 | Guardian | Original model based on our strongest creature for that zone |
