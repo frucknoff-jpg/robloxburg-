@@ -193,7 +193,7 @@ part("Main Biome Road", Vector3.new(roadWidth, 1, routeEnd - routeStart), Vector
 part("Road Center Marking", Vector3.new(3, 0.25, routeEnd - routeStart), Vector3.new(0, 1.1, routeCenter), Color3.fromRGB(242, 205, 86), Enum.Material.Neon, route)
 part("Left Outer Boundary", Vector3.new(10, 34, routeEnd - routeStart), Vector3.new(-routeWidth / 2, 17, routeCenter), Color3.fromRGB(74, 91, 74), Enum.Material.Concrete, route)
 part("Right Outer Boundary Front", Vector3.new(10, 34, 740), Vector3.new(routeWidth / 2, 17, routeStart + 370), Color3.fromRGB(74, 91, 74), Enum.Material.Concrete, route)
-part("Right Outer Boundary Back", Vector3.new(10, 34, routeEnd - (routeStart + 820)), Vector3.new(routeWidth / 2, 17, routeStart + 820 + (routeEnd - (routeStart + 820)) / 2), Color3.fromRGB(74, 91, 74), Enum.Material.Concrete, route)
+part("Right Outer Boundary Back", Vector3.new(10, 34, routeEnd - (routeStart + 850)), Vector3.new(routeWidth / 2, 17, routeStart + 850 + (routeEnd - (routeStart + 850)) / 2), Color3.fromRGB(74, 91, 74), Enum.Material.Concrete, route)
 
 for index, zone in ipairs(zones) do
 	local startZ = routeStart + (index - 1) * segmentLength
