@@ -103,7 +103,7 @@ Do not treat every special creature as belonging to a permanent biome pool.
 
 ## 4. Public event / update history
 
-The December 13, 2026 community event schedule reports these major event/update entries and associated content. Dates and titles are cross-referenced with Roblox event listings where available; the gameplay descriptions below are community-reported and are not all first-party patch notes.
+The December 13, 2026 community event schedule describes update numbering through Update 17, while its detailed table contains 19 named rows because some update windows and related content drops are split into separate entries. These are not 19 independently verified unique in-game event systems. Dates and titles are cross-referenced with Roblox event listings where available; the gameplay descriptions below are community-reported and are not all first-party patch notes.
 
 | Event / update | Reported feature summary |
 |---|---|
@@ -127,7 +127,7 @@ The December 13, 2026 community event schedule reports these major event/update 
 | A Strange Chill / Update 16 (Dec 5–10) | Gunner bounty hunter, half-hourly Snowstorm, six bunkers, Scrap, Bounty DNA, Bounty Egg, Wanted mutation, Acid Raptor milestone |
 | Wrath of Krampus / Update 17 (Dec 12–16) | Christmas World, Nutcracker Kingdom, Candy Cane Forest, Christmas Village, 18 pets, Cursed Bells, Christmas Egg, Flint's Mine, Candycane mutation, Advent Calendar, Frost Treadmill, Krampus Castle countdown |
 
-The tracker also reports recurring sub-events such as the 30-minute Phantom Express, 30-minute UFO cycle, half-hourly Turkey Rampage, half-hourly Snowstorm, and event-specific boss/quest cycles. A single exact count of all unique in-game events cannot be responsibly stated from this schedule: some entries are update windows, some are recurring activities, some are one-off live experiences, and some mechanics have multiple phases. We need a separate event catalogue with an explicit definition of “unique event” and live verification of each mechanic before copying broad design patterns.
+The tracker also reports recurring sub-events such as the 30-minute Phantom Express, 30-minute UFO cycle, half-hourly Turkey Rampage, half-hourly Snowstorm, and event-specific boss/quest cycles. Therefore, the exact count of unique in-game event systems is **not established** by the public schedule. The current public record has 17 numbered update labels but 19 named rows in one community timeline; neither count equals the number of distinct mechanics. A separate event catalogue needs an explicit definition of “unique event” and live verification of each mechanic before we can publish an exact count.
 
 ## 5. Confirmed vs unverified information
 
