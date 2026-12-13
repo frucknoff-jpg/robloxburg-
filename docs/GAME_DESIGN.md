@@ -7,7 +7,7 @@ Build an original Roblox multiplayer steal-and-collect simulator named **Steal a
 ## Non-negotiable content rules
 
 - Do not copy the reference game's map, exact geometry, terrain layout, assets, creature meshes, textures, animations, UI, sounds, code, or proprietary names.
-- Use the user's capsule / test-tube theme in place of eggs.
+- Use the user's test-tube theme in place of eggs.
 - Create all Slop Monster models in Roblox Studio first. Do not import copied models from the reference experience.
 - Each zone gets an original guardian based on the strongest Slop Monster in that zone's roster. The guardian is a separate NPC role/model implementation even if it shares a visual family with that zone's strongest specimen.
 - Keep gameplay systems configurable and data-driven so zone counts, rosters, odds, costs, speeds, and event timings can be changed without rewriting systems.
@@ -49,7 +49,7 @@ The reference research identifies a public baseline of 15 permanent zones plus r
 Our zone themes and map layout must be original. Build a compact hub with player labs, then a readable progression route that branches into distinct original environments. Each zone needs:
 - A clear entry / unlock gate.
 - A unique visual identity and traversal landmarks.
-- Capsule / test-tube spawn points.
+- Test-tube spawn points.
 - A guardian patrol / spawn location.
 - At least one fair escape route back to the hub.
 - A zone-specific specimen roster.
@@ -63,7 +63,7 @@ Our zone themes and map layout must be original. Build a compact hub with player
 3. Block out each model with Parts / MeshParts available in Studio; use original shapes, silhouettes, proportions, materials, and colors.
 4. Build idle, movement, reaction, and guardian attack animations after silhouettes are approved.
 5. Use CollectionService tags and attributes for model metadata rather than hard-coded name checks.
-6. Create capsule / test-tube container models with rarity / zone variations.
+6. Create test-tube container models with rarity / zone variations.
 7. Create one guardian prototype and test navigation / pursuit before producing all guardians.
 8. Keep visual models separate from gameplay controllers so models can be replaced without breaking systems.
 
@@ -104,7 +104,7 @@ The actual Rojo project mapping is defined by `default.project.json`; adjust the
 ### Milestone 1 — Studio model prototype
 - Establish model scale / style guide.
 - Build first 3–5 original Slop Monster blockouts directly in Roblox Studio.
-- Build capsule and test tube prototypes.
+- Build test-tube prototypes.
 - Build one original guardian prototype.
 - Review silhouettes and readability before mass-producing content.
 
