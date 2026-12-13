@@ -4,7 +4,7 @@ An original Roblox steal-and-collect simulator built with Roblox Studio and Rojo
 
 ## Project vision
 
-Players steal capsules and test tubes from dangerous zones, escape the zone guardian, incubate the container in their laboratory, collect Slop Monsters, earn passive currency, upgrade their lab and mobility, and unlock more challenging zones.
+Players steal test tubes from dangerous zones, escape the zone guardian, incubate the container in their laboratory, collect Slop Monsters, earn passive currency, upgrade their lab and mobility, and unlock more challenging zones.
 
 The project takes broad inspiration from the gameplay genre of Roblox's Steal An Egg, but uses original maps, creature designs, models, UI, sounds, code, names, and progression tuning. We do not copy the reference game's proprietary map or assets.
 
