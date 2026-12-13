@@ -75,6 +75,7 @@ local function tube(parent, x, z, tint, labelText)
 	part("Test Tube Rack", Vector3.new(30, 3, 12), Vector3.new(x, 2, z), Color3.fromRGB(65, 73, 83), Enum.Material.Metal, parent)
 	for i = -1, 1 do
 		local tubePart = part("Slop Monster Test Tube", Vector3.new(6, 20, 6), Vector3.new(x + i * 9, 13, z), tint, Enum.Material.Glass, parent, Enum.PartType.Cylinder)
+		tubePart.Orientation = Vector3.new(0, 0, 90)
 		tubePart.Transparency = 0.28
 		tubePart.CanCollide = false
 		part("Test Tube Cap", Vector3.new(7, 3, 7), Vector3.new(x + i * 9, 24, z), Color3.fromRGB(220, 225, 230), Enum.Material.Metal, parent)
@@ -110,8 +111,8 @@ for row = 1, 2 do
 		local outerX = row == 1 and plotX - 63 or plotX + 63
 		part("Plot Back Fence", Vector3.new(126, 11, 4), Vector3.new(plotX, 7, plotZ + 63), trim, Enum.Material.Wood, plot)
 		part("Plot Outer Fence", Vector3.new(4, 11, 126), Vector3.new(outerX, 7, plotZ), trim, Enum.Material.Wood, plot)
-		part("Plot Front Fence A", Vector3.new(43, 11, 4), Vector3.new(innerX, 7, plotZ - 63), trim, Enum.Material.Wood, plot)
-		part("Plot Front Fence B", Vector3.new(43, 11, 4), Vector3.new(innerX, 7, plotZ - 63), trim, Enum.Material.Wood, plot)
+		part("Plot Inner Fence A", Vector3.new(4, 11, 43), Vector3.new(innerX, 7, plotZ - 41.5), trim, Enum.Material.Wood, plot)
+		part("Plot Inner Fence B", Vector3.new(4, 11, 43), Vector3.new(innerX, 7, plotZ + 41.5), trim, Enum.Material.Wood, plot)
 		for _, dz in ipairs({-61, 0, 61}) do
 			part("Fence Post", Vector3.new(6, 14, 6), Vector3.new(outerX, 8, plotZ + dz), wood, Enum.Material.Wood, plot)
 		end
@@ -191,7 +192,8 @@ part("Continuous Route Foundation", Vector3.new(routeWidth, 8, routeEnd - routeS
 part("Main Biome Road", Vector3.new(roadWidth, 1, routeEnd - routeStart), Vector3.new(0, 0.5, routeCenter), Color3.fromRGB(87, 91, 96), Enum.Material.Asphalt, route)
 part("Road Center Marking", Vector3.new(3, 0.25, routeEnd - routeStart), Vector3.new(0, 1.1, routeCenter), Color3.fromRGB(242, 205, 86), Enum.Material.Neon, route)
 part("Left Outer Boundary", Vector3.new(10, 34, routeEnd - routeStart), Vector3.new(-routeWidth / 2, 17, routeCenter), Color3.fromRGB(74, 91, 74), Enum.Material.Concrete, route)
-part("Right Outer Boundary", Vector3.new(10, 34, routeEnd - routeStart), Vector3.new(routeWidth / 2, 17, routeCenter), Color3.fromRGB(74, 91, 74), Enum.Material.Concrete, route)
+part("Right Outer Boundary Front", Vector3.new(10, 34, 740), Vector3.new(routeWidth / 2, 17, routeStart + 370), Color3.fromRGB(74, 91, 74), Enum.Material.Concrete, route)
+part("Right Outer Boundary Back", Vector3.new(10, 34, routeEnd - (routeStart + 820)), Vector3.new(routeWidth / 2, 17, routeStart + 820 + (routeEnd - (routeStart + 820)) / 2), Color3.fromRGB(74, 91, 74), Enum.Material.Concrete, route)
 
 for index, zone in ipairs(zones) do
 	local startZ = routeStart + (index - 1) * segmentLength
